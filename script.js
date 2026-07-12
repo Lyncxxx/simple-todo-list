@@ -91,6 +91,13 @@ function loadTasks() {
     }
 }
 
+function resetTasks() {
+    tasks = []
+    saveTasks();
+    renderTasks();
+
+}
+
 let tasks = []
 const submitTaskButton = document.getElementsByClassName('add-task-button')[0];
 const inputText = document.getElementsByClassName('input-task-box')[0];
