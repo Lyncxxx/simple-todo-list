@@ -102,8 +102,16 @@ let tasks = []
 const submitTaskButton = document.getElementsByClassName('add-task-button')[0];
 const inputText = document.getElementsByClassName('input-task-box')[0];
 const taskListDiv = document.getElementsByClassName('list')[0];
+
 submitTaskButton.addEventListener("click", addTask);
+
 document.addEventListener("DOMContentLoaded", () =>{
     loadTasks();
     renderTasks();
+});
+
+inputText.addEventListener('keydown', () => {
+    if (event.key === 'Enter') {
+        addTask();
+    }
 });
