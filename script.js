@@ -98,6 +98,24 @@ function resetTasks() {
 
 }
 
+function updateClock() {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, 0);
+    const minutes = now.getMinutes().toString().padStart(2, 0);
+    const timeString = `${hours}:${minutes}`
+
+    const dateOfMonth = now.getDate();
+    const dayIndex = now.getDay();
+    const monthIndex = now.getMonth();
+    const dateToString = `${days[dayIndex]}, ${months[monthIndex].substring(0, 3)} ${dateOfMonth}`
+    
+    document.getElementsByClassName('hour')[0].textContent = timeString;
+    document.getElementsByClassName('date')[0].textContent = dateToString;
+}
+
+const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
 let tasks = []
 const submitTaskButton = document.getElementsByClassName('add-task-button')[0];
 const inputText = document.getElementsByClassName('input-task-box')[0];
@@ -115,3 +133,6 @@ inputText.addEventListener('keydown', () => {
         addTask();
     }
 });
+
+updateClock();
+setInterval(updateClock, 1000);
