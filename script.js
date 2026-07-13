@@ -56,17 +56,20 @@ function renderTasks() {
         //create button check div
         const buttonCheck = createDiv('button-check');
         if (task.completed) {
-            buttonCheck.innerHTML = '<img src="images/circle-check-solid-full.svg">';
+            const iconCheck = document.createElement('i');
+            iconCheck.setAttribute('class', 'fa-solid fa-circle-check');
+            buttonCheck.append(iconCheck);
             textDiv.style.textDecoration = 'line-through';
-
         }
         buttonCheck.addEventListener('click', () => {
             modifyTaskStatus(task.id);
         });
 
         //create button delete div
-        const deleteTaskButton = createDiv('button-delete');
-        deleteTaskButton.innerHTML = '<img src="images/trash-can-regular-full.svg">';
+        const deleteTaskButton = createDiv('button-delete');    
+        const deleteIcon = document.createElement('i');
+        deleteIcon.setAttribute('class', "fa-regular fa-trash-can");
+        deleteTaskButton.append(deleteIcon); 
         deleteTaskButton.addEventListener('click', () => {
             removeTask(task.id);
         })

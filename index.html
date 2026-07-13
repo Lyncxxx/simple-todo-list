@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+/>
     <title>TODO</title>
     <!-- T E M P O R A R Y -->
     <style>
@@ -18,7 +23,9 @@
     <main>
         <div class="header">
             <h1>TO DO</h1>
-            <button class="reset" onclick="resetTasks()">reset</button>
+            <div class="reset" onclick="resetTasks()">
+                <i class="fa-solid fa-rotate"></i>
+            </div>
         </div> 
 
         <div class="clock">
@@ -32,7 +39,7 @@
         <div class="list">
             <!-- the tasks must be here -->
         </div>
-        <button class="add-task-button">+</button>
+        <div class="add-task-button"><i class="fa-solid fa-circle-plus"></i></div>
         <input type="text" class="input-task-box">
     </main>
     <script src="script.js"></script>
