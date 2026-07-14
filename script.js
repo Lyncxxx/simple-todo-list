@@ -58,8 +58,13 @@ function renderTasks() {
         if (task.completed) {
             const iconCheck = document.createElement('i');
             iconCheck.setAttribute('class', 'fa-solid fa-circle-check');
+            iconCheck.style.color = '#22C55E';
             buttonCheck.append(iconCheck);
             textDiv.style.textDecoration = 'line-through';
+        } else {
+            const iconNotcheck = document.createElement('i');
+            iconNotcheck.setAttribute('class', "fa-regular fa-circle");
+            buttonCheck.append(iconNotcheck);
         }
         buttonCheck.addEventListener('click', () => {
             modifyTaskStatus(task.id);
@@ -74,9 +79,16 @@ function renderTasks() {
             removeTask(task.id);
         })
 
+        const wrapper = document.createElement('class');
+        wrapper.setAttribute('class', 'wrapper');
+
+        wrapper.append(buttonCheck);
+        wrapper.append(textDiv);
+
         //add all divs to div list
-        newTaskDiv.append(buttonCheck);
-        newTaskDiv.append(textDiv);
+        // newTaskDiv.append(buttonCheck);
+        // newTaskDiv.append(textDiv);
+        newTaskDiv.append(wrapper)
         newTaskDiv.append(deleteTaskButton)
         taskListDiv.append(newTaskDiv);
 
