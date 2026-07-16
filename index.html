@@ -13,7 +13,7 @@
     <main>
         <div class="header">
             <h1>TO DO</h1>
-            <div class="reset" onclick="resetTasks()">
+            <div class="reset">
                 <i class="fa-solid fa-rotate"></i>
             </div>
         </div> 
@@ -32,6 +32,15 @@
         <div class="box-submit-task">
             <div class="add-task-button"><i class="fa-solid fa-circle-plus"></i></div>
             <input type="text" class="input-task-box" placeholder="Add a todo">
+        </div>
+        <div id="fade" class="hide"></div>
+        <div id="modal" class="hide">
+            <h2>Reset all tasks?</h2>
+            <p>This action cannot be undone.</p>
+            <div class="options">
+                <button class="close-modal">Cancel</button>
+                <button class="confirm-reset" onclick="resetTasks()">Reset</button>
+            </div>
         </div>
     </main>
     <script src="script.js"></script>

@@ -2,12 +2,6 @@
 
 :root {
     --font-family: "Inter", sans-serif;
-    /* --title-font-color: #22C55E;
-    --trash-icon-color: #EF4444;
-    --task-font-color: #F8FAFC;
-    --body-bg-color: #94A3B8;
-    --task-bg-color: #334155;
-    --main-bg-color: #0F172A; */
     --color1: #0F172A;
     --color2: #1E293B;
     --color3: #334155;
@@ -34,7 +28,6 @@ body {
 }
 
 main {
-    border: 1px solid rgb(0, 0, 0);
     display: grid;
     grid-template-rows: 52px 120px 1fr 75px;
     height: 530px;
@@ -59,6 +52,10 @@ h1 {
     font-weight: 600;
     color: var(--color4);
     margin-top: 5px;
+}
+
+i {
+    cursor: pointer;
 }
 
 .reset {
@@ -210,4 +207,89 @@ input.input-task-box:focus {
 input.input-task-box::placeholder {
     color: var(--color4);
     font-size: 14px;
+}
+
+#fade, 
+#modal {
+    transition: 0.2s;
+    opacity: 1;
+    pointer-events: all;
+}
+
+#fade {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 5;
+}
+
+#modal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+
+    width: 260px;
+    height: 175px;
+    border-radius: 10px;
+    background-color: var(--color2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    color: white;
+    border: 1px solid var(--color3);
+}
+
+#modal.hide, 
+#fade.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#modal h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+#modal p {
+    font-size: 15px;
+    color: var(--color6);
+}
+
+.options {
+    display: flex;
+    gap: 15px;
+}
+
+.options button {
+    width: 100px;
+    height: 45px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    border: none;
+    transition: 0.5s;
+}
+
+.close-modal {
+    background-color: var(--color3);
+}
+
+.confirm-reset {
+    background-color: var(--color5);
+}
+
+.close-modal:hover {
+    background-color: #33415586;
+}
+
+.confirm-reset:hover {
+    background-color: #ef4444ce;
 }

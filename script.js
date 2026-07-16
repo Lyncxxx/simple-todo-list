@@ -149,5 +149,24 @@ inputText.addEventListener('keydown', () => {
     }
 });
 
+// calls function to update clock every set time
 updateClock();
 setInterval(updateClock, 1000);
+
+// modal variable
+const resetTasksButton = document.getElementsByClassName('reset')[0];
+const closeModalButton = document.getElementsByClassName('close-modal')[0];
+const confirmResetButton = document.getElementsByClassName('confirm-reset')[0];
+const modal = document.getElementById('modal');
+const fade = document.getElementById('fade');
+
+// function to change modal and background fade visibility
+const toggleModal = () => {
+    modal.classList.toggle("hide");
+    fade.classList.toggle("hide");
+}
+
+// iterates trough modal elements and calls funtion to chose his visibility
+[resetTasksButton, closeModalButton, confirmResetButton, fade].forEach((el) => {
+    el.addEventListener("click", () => toggleModal());
+});
