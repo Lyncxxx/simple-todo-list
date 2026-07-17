@@ -2,15 +2,15 @@
 
 A modern and responsive To Do application built with **HTML**, **CSS**, and **Vanilla JavaScript**.
 
+🔗 **Live Demo:** https://lyncxxx.github.io/simple-todo-list/
+
 The application allows users to create, complete, delete, and persist tasks using the browser's Local Storage, providing a simple but functional task management experience.
 
 ---
 
 ## 📸 Preview
 
-```md
 ![Preview](images/preview.png)
-```
 
 ---
 
