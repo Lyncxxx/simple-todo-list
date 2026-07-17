@@ -100,6 +100,8 @@ i {
     margin: 0px 15px 0px 15px;
     grid-row: 3/4;
     gap: 5px;
+    overflow-y: auto;
+    scrollbar-width: none; 
 }
 
 .task {
@@ -123,9 +125,10 @@ i {
     inset 0 1px 0 rgba(255,255,255,.05);
     font-weight: 300;
     height: 50px;
-    /* padding: 10px; */
     border-radius: 10px;
     transition: .2s;
+    flex-shrink: 0;
+
 }
 
 .task:hover {
@@ -140,11 +143,10 @@ i {
 }
 
 .wrapper {
+    padding-left: 15px;
     display: flex;
     flex-direction: row;
     gap: 10px;
-    padding-left: 15px;
-    display: flex;
     justify-content: center;
     align-items: center;
 }
@@ -157,13 +159,12 @@ i {
 .button-delete {
     width: 50px;
     height: 100%;
-    /* background-color: red; */
     display: flex;
     justify-content: center;
     align-items: center;
     color: #EF4444;
     cursor: pointer;
-    transition: .2s;
+    transition: .3s;
     font-size: 18px;
 }
 
@@ -293,4 +294,20 @@ input.input-task-box::placeholder {
 
 .confirm-reset:hover {
     background-color: #ef4444ce;
+}
+
+.task {
+    animation: fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity:0;
+        transform:translateY(8px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
 }

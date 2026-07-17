@@ -12,7 +12,7 @@ function removeTask(taskId) {
 
 function modifyTaskStatus(taskId) {
     for (const task of tasks) {
-        if (task.id == taskId) {
+        if (task.id === taskId) {
             task.completed = !task.completed;
             break;
         }
@@ -51,7 +51,7 @@ function renderTasks() {
         const textDiv = createDiv('task-text');
 
         //add the input task to div text
-        textDiv.innerHTML = task.text;
+        textDiv.textContent = task.text;
 
         //create button check div
         const buttonCheck = createDiv('button-check');
@@ -79,15 +79,13 @@ function renderTasks() {
             removeTask(task.id);
         })
 
-        const wrapper = document.createElement('class');
+        const wrapper = document.createElement('div');
         wrapper.setAttribute('class', 'wrapper');
 
         wrapper.append(buttonCheck);
         wrapper.append(textDiv);
 
         //add all divs to div list
-        // newTaskDiv.append(buttonCheck);
-        // newTaskDiv.append(textDiv);
         newTaskDiv.append(wrapper)
         newTaskDiv.append(deleteTaskButton)
         taskListDiv.append(newTaskDiv);
@@ -124,8 +122,8 @@ function updateClock() {
     const monthIndex = now.getMonth();
     const dateToString = `${days[dayIndex]}, ${months[monthIndex].substring(0, 3)} ${dateOfMonth}`
     
-    document.getElementsByClassName('hour')[0].textContent = timeString;
-    document.getElementsByClassName('date')[0].textContent = dateToString;
+    document.querySelector('.hour').textContent = timeString;
+    document.querySelector('.date').textContent = dateToString;
 }
 
 const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -143,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () =>{
     renderTasks();
 });
 
-inputText.addEventListener('keydown', () => {
+inputText.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
         addTask();
     }
